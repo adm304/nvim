@@ -5,13 +5,21 @@
 ---@type ChadrcConfig
 local M = {}
 
+-- "<base46 theme>\n<comment color>", written by ~/.dotfiles/.config/theme/apply.py
+local theme, comment = "catppuccin", "#7f849c"
+local f = io.open(vim.fn.stdpath "state" .. "/theme")
+if f then
+  theme, comment = f:read "l" or theme, f:read "l" or comment
+  f:close()
+end
+
 M.base46 = {
-	theme = "catppuccin",
+	theme = theme,
   transparency = true,
 
 	hl_override = {
-		Comment = { italic = true, fg = "#7f849c" },
-		["@comment"] = { italic = true, fg = "#7f849c" },
+		Comment = { italic = true, fg = comment },
+		["@comment"] = { italic = true, fg = comment },
 	},
 }
 M.ui = {
