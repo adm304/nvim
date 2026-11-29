@@ -46,6 +46,16 @@ return {
     lazy = false,
   },
   {
+    "OXY2DEV/markview.nvim",
+    lazy = false, -- markview faz o próprio lazy-loading
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    opts = {
+      preview = {
+        icon_provider = "mini", -- mini.icons já vem com o oil
+      },
+    },
+  },
+  {
     "stevearc/conform.nvim",
     event = { "BufWritePre" },
     cmd = { "ConformInfo" },
