@@ -20,7 +20,8 @@ vim.lsp.config('vtsls', {
   root_markers = { 'jsconfig.json', 'tsconfig.json', 'package.json', '.git' },
 })
 
-local servers = { "html", "cssls", "rust_analyzer", "nil", "clangd", "vtsls"}
+-- Names are the files in nvim-lspconfig/lsp/ ("nil_ls", not "nil"). Binaries come from the devShells.
+local servers = { "html", "cssls", "rust_analyzer", "nil_ls", "clangd", "vtsls", "gopls" }
 vim.lsp.enable(servers)
 
 -- read :h vim.lsp.config for changing options of lsp servers

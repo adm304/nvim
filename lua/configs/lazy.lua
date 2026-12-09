@@ -2,6 +2,10 @@ return {
   defaults = { lazy = true },
   install = { colorscheme = { "nvchad" } },
 
+  -- No luarocks: image.nvim ships a rockspec (magick rock) that magick_cli does not need.
+  -- With rocks on and no lua/luarocks on the PATH, lazy loops trying to build hererocks.
+  rocks = { enabled = false },
+
   ui = {
     icons = {
       ft = "",

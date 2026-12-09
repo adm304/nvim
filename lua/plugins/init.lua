@@ -2,17 +2,11 @@ return {
   { "nvim-tree/nvim-tree.lua", enabled = false },
   { "folke/which-key.nvim", enabled = false },
   {
-    "vhyrro/luarocks.nvim",
-    priority = 1000, -- Very high priority is required, luarocks.nvim should run as the first plugin in your config.
-    config = true,
-  },
-  {
     "3rd/image.nvim",
     lazy = false,
-    dependencies = { "luarocks.nvim" },
     opts = {
       backend = "kitty",
-      processor = "magick_cli", -- or "magick_rock" if you have luarocks set up
+      processor = "magick_cli", -- the magick CLI comes from Nix; the "magick" rock would need luarocks
       integrations = {
         markdown = {
           enabled = true,
